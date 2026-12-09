@@ -15,7 +15,7 @@
 */
 window.SITE = {
   "text": {
-    "brand": {"en":"KZH · hazard maps","de":"KZH · Gefahrenkarten"},
+    "brand": {"en":"KZH · GIS Maps","de":"KZH · GIS karten"},
     "nav.about": {"en":"About","de":"Über mich"},
     "nav.work": {"en":"Work","de":"Projekte"},
     "nav.atlas": {"en":"Maps","de":"Karten"},
@@ -26,7 +26,7 @@ window.SITE = {
     "hero.role": {"en":"Civil Engineer · GIS · Risk Analyst · Weimar, Germany","de":"Bauingenieur · GIS · Risikoanalyst · Weimar"},
     "hero.text": {"en":"I map where floods, cyclones and earthquakes meet buildings and people, and estimate what that costs, from national screening down to single buildings. Every map here is my own work in QGIS, with a short note on how I made it.","de":"Ich kartiere, wo Hochwasser, Zyklone und Erdbeben auf Gebäude und Menschen treffen, und schätze ab, was das kostet – vom landesweiten Screening bis zum einzelnen Gebäude. Jede Karte hier habe ich selbst in QGIS erstellt, mit einer kurzen Notiz zur Methode."},
     "hero.browse": {"en":"Browse all maps","de":"Alle Karten ansehen"},
-    "about.h": {"en":"Why I map hazards","de":"Warum ich Gefahren kartiere"},
+    "about.h": {"en":"Why I map","de":"Warum ich kartiere"},
     "about.p1": {"en":"I grew up in Yangon and trained as a civil engineer at Yangon Technological University. After graduating I worked on traffic and infrastructure surveys, organising geodata for international planning teams, then on structural design and site supervision for low- and mid-rise building projects.","de":"Ich bin in Yangon aufgewachsen und habe an der Yangon Technological University Bauingenieurwesen studiert. Danach habe ich bei Verkehrs- und Infrastrukturerhebungen Geodaten für internationale Planungsteams aufbereitet und anschließend in der Tragwerksplanung und Bauüberwachung von Hochbauprojekten mit geringer und mittlerer Geschosszahl gearbeitet."},
     "about.p2": {"en":"Myanmar lives with monsoon floods, cyclones and earthquakes, often in the same places. That pulled me from designing single buildings towards asking which buildings, in which places, are at risk. At UNICEF Myanmar I worked with young people on climate and environmental awareness, and in 2024 I came to Germany for an M.Sc. in Natural Hazards and Risks in Structural Engineering at Bauhaus-Universität Weimar.","de":"Myanmar lebt mit Monsunhochwasser, Zyklonen und Erdbeben – oft an denselben Orten. Deshalb wollte ich nicht mehr nur einzelne Gebäude bemessen, sondern verstehen, welche Gebäude an welchen Orten gefährdet sind. Bei UNICEF Myanmar habe ich mit Jugendlichen zu Klima- und Umweltthemen gearbeitet, und 2024 bin ich für den M.Sc. Natural Hazards and Risks in Structural Engineering an die Bauhaus-Universität Weimar gekommen."},
     "about.p3": {"en":"I also write about hazards in Arakanese, my mother tongue, so that the people who live with these risks can read about them in their own language.","de":"Außerdem schreibe ich auf Arakanesisch, meiner Muttersprache, über Naturgefahren, damit die Menschen, die mit diesen Risiken leben, darüber in ihrer eigenen Sprache lesen können."},
