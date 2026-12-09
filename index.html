@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyaw Zin Hein Maps</title>
+<meta name="claude:search" content="A personal portfolio website of a GIS and natural-hazard risk engineer, built like an atlas, in English and German. Visitors browse a filterable gallery of hazard, vulnerability and damage maps, open each map large with a note on how it was made, and read a CV timeline and contact links. The owner can switch on an edit mode to change texts and reorder maps. Also called a map portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="content.js"></script>
+<style>
+/* VOICE personal but professional: an engineer showing his work to employers
+   IDEA a printed atlas: ocean-blue cover, map plates with notes on method
+   PICTURE a full-width wall of his own maps under the name, then the atlas grid itself
+   COLOUR paper white, ocean blue from his maps (#0d4c92), hazard red-orange accent, land beige
+   TYPE Barlow Condensed for map lettering + Barlow for text
+   LAYOUT laptop: blue cover band with name, map wall below; phone: name, wall as 2 columns, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#14202e,#e8eef6);--soft:light-dark(#4a5868,#a9b6c6);--sea:light-dark(#0d4c92,#0d3566);--land:light-dark(#efece5,#13243a);--line:light-dark(#d6dbe1,#2a3b52);--hot:light-dark(#c8401c,#ff7a50);--lnk:light-dark(#0d4c92,#8ec2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cover{background:var(--sea);color:#fff;padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;margin-bottom:clamp(28px,5vw,56px)}
+.top b{font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.02em}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.top nav a{text-decoration:none;font-weight:500;padding:8px 0;opacity:.9}
+.top nav a:hover{opacity:1;text-decoration:underline}
+.lang{display:inline-flex;border:1.5px solid #fff;border-radius:4px;overflow:hidden}
+.lang button{min-height:36px;min-width:44px;border:0;background:transparent;color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0d4c92}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.intro h1{font-size:clamp(44px,7vw,84px)}
+.intro .role{font-size:clamp(19px,2.2vw,24px);font-weight:500;margin:10px 0 0;color:#d8e6f7}
+.intro p{margin:0;color:#e4edf8;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:4px;text-decoration:none;border:2px solid #fff;background:#fff;color:#0d4c92;cursor:pointer;font:600 16px Barlow,sans-serif}
+.btn.ghost{background:transparent;color:#fff}
+.btn:focus-visible,.chip:focus-visible,.card:focus-visible,.tile:focus-visible,.lang button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:clamp(32px,5vw,56px)}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;border:0;padding:0;background:#0a3d75;cursor:pointer}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.04)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:600 14px/1.25 Barlow,sans-serif;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(5,20,40,.85))}
+@media(max-width:860px){.intro{grid-template-columns:1fr}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall .tile:nth-child(n+5){display:none}}
+</style>
+<header class="band cover" id="top">
+  <div class="wrap">
+    <div class="top">
+      <b data-t="brand">KZH · hazard maps</b>
+      <nav aria-label="Sections">
+        <a href="#about" data-t="nav.about">About</a><a href="#work" data-t="nav.work">Work</a><a href="#atlas" data-t="nav.atlas">Maps</a><a href="#writing" data-t="nav.writing">Writing</a><a href="#cv" data-t="nav.cv">CV</a><a href="#contact" data-t="nav.contact">Contact</a>
+        <span class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="de" aria-pressed="false">DE</button></span>
+      </nav>
+    </div>
+    <div class="intro">
+      <div>
+        <h1 data-t="hero.name">Kyaw Zin Hein (Kai)</h1>
+        <p class="role" data-t="hero.role"></p>
+      </div>
+      <div>
+        <p data-t="hero.text"></p>
+        <div class="cta"><a class="btn" href="#atlas"><span data-t="hero.browse"></span> · <span data-n="all"></span></a><a class="btn ghost" data-link="linkedin" href="https://www.linkedin.com/in/kzhein/">LinkedIn</a></div>
+      </div>
+    </div>
+    <div class="wall" id="wall"></div>
+  </div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 56px}
+.about h2,.sec h2,.atlas h2{font-size:clamp(32px,4vw,46px);margin-bottom:16px}
+.about p{margin:0 0 14px;max-width:66ch}
+.facts{margin:0;border-top:2px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--soft);font-weight:500}
+.facts dd{margin:0;font-weight:600}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2 data-t="about.h"></h2>
+      <p data-t="about.p1"></p>
+      <p data-t="about.p2"></p>
+      <p data-t="about.p3"></p>
+    </div>
+    <dl class="facts">
+      <div><dt data-t="fact1.l"></dt><dd data-t="fact1.v"></dd></div>
+      <div><dt data-t="fact2.l"></dt><dd data-t="fact2.v"></dd></div>
+      <div><dt data-t="fact3.l"></dt><dd data-t="fact3.v"></dd></div>
+      <div><dt data-t="fact4.l"></dt><dd data-t="fact4.v"></dd></div>
+      <div><dt data-t="fact5.l"></dt><dd data-t="fact5.v"></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.sec{border-top:1px solid var(--line)}
+.lead{color:var(--soft);max-width:70ch;margin:0 0 28px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 40px;padding:28px 0;border-top:2px solid var(--ink)}
+.proj figure{margin:0;background:var(--land);display:grid;place-items:center;padding:10px}
+.proj figure img{max-height:360px;object-fit:contain}
+.proj h3{font-size:clamp(26px,3vw,34px);margin:4px 0 6px}
+.meta{color:var(--soft);font-weight:500;margin:0 0 12px}
+.proj p{margin:0 0 12px}
+.proj ol{margin:0 0 14px;padding-left:22px}
+.proj li{margin-bottom:5px}
+.res{background:var(--land);padding:12px 16px}
+.res b{color:var(--hot)}
+.link{background:none;border:0;padding:8px 0;min-height:44px;font:600 16px Barlow,sans-serif;color:var(--lnk);text-decoration:underline;cursor:pointer}
+@media(max-width:760px){.proj{grid-template-columns:1fr}}
+</style>
+<section class="band sec" id="work">
+  <div class="wrap">
+    <h2 data-t="work.h"></h2>
+    <p class="lead" data-t="work.lead"></p>
+    <article class="proj">
+      <figure><img data-pimg="p1" alt="" loading="lazy"></figure>
+      <div>
+        <h3 data-t="p1.title"></h3>
+        <p class="meta" data-t="p1.meta"></p>
+        <p data-t="p1.q"></p>
+        <ol><li data-t="p1.s1"></li><li data-t="p1.s2"></li><li data-t="p1.s3"></li><li data-t="p1.s4"></li></ol>
+        <p class="res"><b data-t="result"></b> <span data-t="p1.res"></span></p>
+        <button class="link" data-go="mm"><span data-t="p1.more"></span> · <span data-n="mm"></span></button>
+      </div>
+    </article>
+    <article class="proj">
+      <figure><img data-pimg="p2" alt="" loading="lazy"></figure>
+      <div>
+        <h3 data-t="p2.title"></h3>
+        <p class="meta" data-t="p2.meta"></p>
+        <p data-t="p2.q"></p>
+        <ol><li data-t="p2.s1"></li><li data-t="p2.s2"></li><li data-t="p2.s3"></li></ol>
+        <p class="res"><b data-t="result"></b> <span data-t="p2.res"></span></p>
+        <button class="link" data-go="tr"><span data-t="p2.more"></span> · <span data-n="tr"></span></button>
+      </div>
+    </article>
+    <article class="proj">
+      <figure><img data-pimg="p3" alt="" loading="lazy"></figure>
+      <div>
+        <h3 data-t="p3.title"></h3>
+        <p class="meta" data-t="p3.meta"></p>
+        <p data-t="p3.q"></p>
+        <ol><li data-t="p3.s1"></li><li data-t="p3.s2"></li></ol>
+        <p class="res"><b data-t="result"></b> <span data-t="p3.res"></span></p>
+        <button class="link" data-go="ar"><span data-t="p3.more"></span> · <span data-n="ar"></span></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.atlas{background:var(--land)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0;cursor:pointer;font:inherit}
+.card .img{aspect-ratio:4/3;overflow:hidden;background:#dfe5ec;border-bottom:1px solid var(--line)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .txt{padding:10px 12px 14px;display:block}
+.card small{display:block;color:var(--soft);font-weight:500;font-size:13px}
+.card strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:20px;line-height:1.15;margin-top:2px}
+button.card:hover strong{text-decoration:underline}
+</style>
+<section class="band atlas" id="atlas">
+  <div class="wrap">
+    <h2 data-t="atlas.h"></h2>
+    <p class="lead" data-t="atlas.lead"></p>
+    <div class="chips" role="group" aria-label="Filter" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px}
+.pub{border-top:2px solid var(--ink);padding:14px 0}
+.pub h3{font-size:24px;margin-bottom:4px}
+.pub p{margin:0;color:var(--soft)}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band sec" id="writing">
+  <div class="wrap">
+    <h2 data-t="writing.h"></h2>
+    <div class="two">
+      <div class="pub"><h3 data-t="w1.t"></h3><p data-t="w1.m"></p></div>
+      <div class="pub"><h3 data-t="w2.t"></h3><p data-t="w2.m"></p></div>
+      <div class="pub"><h3 data-t="w3.t"></h3><p data-t="w3.m"></p></div>
+      <div class="pub"><h3 data-t="w4.t"></h3><p data-t="w4.m"></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px}
+.cv h3{font-size:26px;margin:0 0 8px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.row time{color:var(--soft);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row b{display:block}
+.row span{color:var(--soft)}
+.block{margin-bottom:28px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 6px}
+.tags li{list-style:none;border:1px solid var(--line);padding:4px 10px;border-radius:3px;font-size:15px}
+@media(max-width:760px){.cv{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+<section class="band sec" id="cv">
+  <div class="wrap">
+    <h2 data-t="cv.h"></h2>
+    <div class="cv">
+      <div>
+        <div class="block">
+          <h3 data-t="cv.exp"></h3>
+          <div class="row"><time data-t="e1.d"></time><div><b data-t="e1.t"></b><span data-t="e1.x"></span></div></div>
+          <div class="row"><time data-t="e2.d"></time><div><b data-t="e2.t"></b><span data-t="e2.x"></span></div></div>
+          <div class="row"><time data-t="e3.d"></time><div><b data-t="e3.t"></b><span data-t="e3.x"></span></div></div>
+          <div class="row"><time data-t="e4.d"></time><div><b data-t="e4.t"></b><span data-t="e4.x"></span></div></div>
+          <div class="row"><time data-t="e5.d"></time><div><b data-t="e5.t"></b><span data-t="e5.x"></span></div></div>
+          <div class="row"><time data-t="e6.d"></time><div><b data-t="e6.t"></b><span data-t="e6.x"></span></div></div>
+        </div>
+        <div class="block">
+          <h3 data-t="cv.edu"></h3>
+          <div class="row"><time data-t="ed1.d"></time><div><b data-t="ed1.t"></b><span data-t="ed1.x"></span></div></div>
+          <div class="row"><time data-t="ed2.d"></time><div><b data-t="ed2.t"></b><span data-t="ed2.x"></span></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="block">
+          <h3 data-t="cv.skills"></h3>
+          <ul class="tags" id="skills"></ul>
+          <p id="skillsEdit" data-t="skills" hidden></p>
+        </div>
+        <div class="block">
+          <h3 data-t="cv.lang"></h3>
+          <div class="row"><b data-t="l1.t"></b><span data-t="l1.x"></span></div>
+          <div class="row"><b data-t="l2.t"></b><span data-t="l2.x"></span></div>
+          <div class="row"><b data-t="l3.t"></b><span data-t="l3.x"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--sea);color:#fff}
+.foot h2{font-size:clamp(32px,4vw,46px);margin-bottom:12px}
+.foot p{margin:0 0 18px;color:#e4edf8;max-width:60ch}
+.contacts{display:flex;flex-wrap:wrap;gap:10px}
+.foot small{display:block;margin-top:28px;color:#c6d7ec}
+</style>
+<footer class="band foot" id="contact">
+  <div class="wrap">
+    <h2 data-t="contact.h"></h2>
+    <p data-t="contact.p"></p>
+    <div class="contacts"><a class="btn" data-link="email" href="#"><span data-t="contact.mail"></span></a><a class="btn ghost" data-link="linkedin" href="#">LinkedIn</a><a class="btn ghost" data-link="instagram" href="#">Instagram</a></div>
+    <small data-t="credits"></small>
+  </div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;width:min(1100px,96vw);max-height:94vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(6,18,34,.82)}
+.dl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);max-height:94vh}
+.dl .pic{background:#e6eaef;display:grid;place-items:center;padding:12px;overflow:auto}
+.dl .pic img{max-height:86vh;object-fit:contain}
+.dl .side{padding:22px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.dl h3{font-size:28px}
+.dl p{margin:0}
+.src{color:var(--soft);font-size:14px}
+.nav{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.nav button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+@media(max-width:760px){.dl{grid-template-columns:1fr;overflow:auto}.dl .pic img{max-height:60vh}}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dl">
+    <div class="pic"><img id="di" alt=""></div>
+    <div class="side">
+      <small id="dp" class="src"></small>
+      <h3 id="dt"></h3>
+      <p id="dd"></p>
+      <p id="ds" class="src"></p>
+      <div class="nav"><button id="prev" data-t="d.prev"></button><button id="next" data-t="d.next"></button><button id="close" data-t="d.close"></button></div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+body.editing{padding-bottom:300px}
+.editing [data-t].ed{outline:1.5px dashed var(--hot);outline-offset:2px;cursor:text}
+.editing [data-t].ed:focus{outline-style:solid;background:color-mix(in srgb,var(--hot) 8%,transparent)}
+.ebar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#14202e;color:#fff;padding:12px max(3vw,12px);max-height:46vh;overflow:auto;box-shadow:0 -2px 0 #c8401c}
+.ebar h2{font-size:22px;margin:0 0 4px;font-family:"Barlow Condensed",sans-serif}
+.ebar p{margin:0 0 8px;color:#c9d3df;font-size:14px}
+.erow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ebar button{min-height:40px;padding:0 14px;border:1.5px solid #fff;background:#fff;color:#14202e;font:600 14px Barlow,sans-serif;cursor:pointer;border-radius:3px}
+.ebar button.alt{background:transparent;color:#fff}
+.ebar label{font-size:13px;color:#c9d3df;display:flex;flex-direction:column;gap:2px;flex:1 1 200px}
+.ebar input,.ecard input,.ecard textarea{font:16px Barlow,sans-serif;padding:6px 8px;border:1px solid #8a97a6;border-radius:3px;background:#fff;color:#14202e;width:100%}
+.ebar details{margin-top:6px}
+.ebar summary{cursor:pointer;font-weight:600;min-height:32px}
+.ebar textarea{width:100%;height:160px;font:12px/1.4 ui-monospace,monospace}
+.ecard{background:var(--bg);border:2px solid var(--hot);display:flex;flex-direction:column}
+.ecard .img{aspect-ratio:4/3;overflow:hidden;background:#dfe5ec}
+.ecard .img img{width:100%;height:100%;object-fit:cover}
+.ecard.off .img{opacity:.35}
+.ecard .f{padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px}
+.ecard .pos{font-weight:600;font-size:14px}
+.ecard label{font-size:13px;color:var(--soft);display:flex;flex-direction:column;gap:2px}
+.ecard textarea{min-height:84px;resize:vertical}
+.ecard .chk{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}
+.ecard .chk input{width:20px;height:20px}
+.ecard .mv{display:flex;gap:6px}
+.ecard .mv button{flex:1;min-height:40px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}
+</style>
+<div class="ebar" id="ebar" hidden>
+  <h2>Edit mode</h2>
+  <p>Click any dashed text to change it. The language switch at the top decides which language you are editing. Reorder maps with Up and Down. Your changes stay in this browser until you copy them into content.js on GitHub.</p>
+  <div class="erow">
+    <button id="eCopy">Copy content.js</button>
+    <button id="eDown" class="alt">Download content.js</button>
+    <button id="eReset" class="alt">Discard my changes</button>
+    <button id="eExit" class="alt">Leave edit mode</button>
+    <span id="eMsg" role="status" style="font-size:14px;color:#ffd2c2"></span>
+  </div>
+  <details>
+    <summary>Links, buttons and menu labels</summary>
+    <div class="erow" id="eLinks"></div>
+    <div class="erow" id="eLabels"></div>
+  </details>
+  <details>
+    <summary>Show content.js (select all and copy if the Copy button does not work)</summary>
+    <textarea id="eOut" readonly></textarea>
+  </details>
+</div>
+
+<script>
+{
+const PUB=JSON.parse(JSON.stringify(window.SITE||{text:{},maps:[],links:{},projectImages:{}}));
+let S=JSON.parse(JSON.stringify(PUB));
+const KEY='kzh-site-draft',LKEY='kzh-lang';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='en';
+try{lang=localStorage.getItem(LKEY)||((navigator.language||'').toLowerCase().startsWith('de')?'de':'en')}catch(e){}
+let edit=false,filter='all',shown=[],cur=0;
+const T=k=>{const v=S.text[k];return v?(v[lang]??v.en??''):''};
+const vis=()=>S.maps.map((m,i)=>i).filter(i=>edit||!S.maps[i].hidden);
+const LABELS=['brand','nav.about','nav.work','nav.atlas','nav.writing','nav.cv','nav.contact','hero.browse','p1.more','p2.more','p3.more','f.all','f.mm','f.tr','f.ar','proj.mm','proj.tr','proj.ar','contact.mail','d.prev','d.next','d.close','d.data'];
+
+function texts(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    if(edit&&el===document.activeElement)return;
+    el.textContent=T(el.dataset.t);
+    const inside=el.closest('a,button');
+    el.classList.toggle('ed',edit&&!inside);
+    if(edit&&!inside){el.contentEditable='true';el.spellcheck=true}else el.removeAttribute('contenteditable');
+  });
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  const live=S.maps.filter(m=>!m.hidden);
+  document.querySelectorAll('[data-n]').forEach(el=>{const k=el.dataset.n;el.textContent=k==='all'?live.length:live.filter(m=>m.project===k).length});
+  const L=S.links||{};
+  document.querySelectorAll('[data-link]').forEach(a=>{const k=a.dataset.link;a.href=k==='email'?'mailto:'+(L.email||''):(L[k]||'#');a.hidden=!L[k]});
+  document.querySelectorAll('[data-pimg]').forEach(img=>{const f=(S.projectImages||{})[img.dataset.pimg];const m=S.maps.find(x=>x.file===f);if(f){img.src='maps/'+f+'.jpg';img.alt=m?(m[lang]||m.en).title:''}});
+  $('skills').innerHTML=T('skills').split(';').map(s=>s.trim()).filter(Boolean).map(s=>`<li>${esc(s)}</li>`).join('');
+  $('skills').hidden=edit;$('skillsEdit').hidden=!edit;
+}
+function wall(){
+  const ids=S.maps.map((m,i)=>i).filter(i=>S.maps[i].cover&&!S.maps[i].hidden).slice(0,6);
+  $('wall').innerHTML=ids.map(i=>{const m=S.maps[i],t=(m[lang]||m.en).title;return `<button class="tile" data-i="${i}"><img src="maps/${esc(m.file)}.jpg" alt="${esc(t)}"><span>${esc(t)}</span></button>`}).join('');
+}
+function chips(){
+  const live=S.maps.filter(m=>!m.hidden);
+  $('chips').hidden=edit;
+  $('chips').innerHTML=['all','mm','tr','ar'].map(k=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${esc(T('f.'+k))} · ${k==='all'?live.length:live.filter(m=>m.project===k).length}</button>`).join('');
+}
+function grid(){
+  const all=vis();
+  shown=edit?all:all.filter(i=>filter==='all'||S.maps[i].project===filter);
+  if(!edit){
+    $('grid').innerHTML=shown.map(i=>{const m=S.maps[i],t=(m[lang]||m.en).title;return `<button class="card" data-i="${i}"><span class="img"><img src="maps/${esc(m.file)}.jpg" alt="${esc(t)}" loading="lazy"></span><span class="txt"><small>${esc(T('proj.'+m.project))}</small><strong>${esc(t)}</strong></span></button>`}).join('');
+    return;
+  }
+  $('grid').innerHTML=shown.map((i,k)=>{const m=S.maps[i],c=m[lang]||{title:'',text:''};return `<div class="ecard${m.hidden?' off':''}" data-e="${i}">
+<div class="img"><img src="maps/${esc(m.file)}.jpg" alt="" loading="lazy"></div>
+<div class="f"><span class="pos">${k+1} / ${shown.length} · ${esc(T('proj.'+m.project))}</span>
+<label>Title (${lang.toUpperCase()})<input data-fld="title" value="${esc(c.title)}"></label>
+<label>How I made it (${lang.toUpperCase()})<textarea data-fld="text">${esc(c.text)}</textarea></label>
+<label>Data sources<input data-fld="data" value="${esc(m.data)}"></label>
+<label class="chk"><input type="checkbox" data-fld="cover"${m.cover?' checked':''}> Show in the picture wall at the top</label>
+<label class="chk"><input type="checkbox" data-fld="hidden"${m.hidden?' checked':''}> Hide this map on the website</label>
+<div class="mv"><button data-mv="-1" aria-label="Move up">Up</button><button data-mv="1" aria-label="Move down">Down</button></div></div></div>`}).join('');
+}
+function all(){texts();wall();chips();grid();if(edit)out()}
+
+function open(i){cur=i;const m=S.maps[i],c=m[lang]||m.en;
+  $('di').src='maps/'+m.file+'.jpg';$('di').alt=c.title;
+  $('dp').textContent=T('proj.'+m.project);$('dt').textContent=c.title;$('dd').textContent=c.text;$('ds').textContent=T('d.data')+': '+m.data;
+  const d=$('dlg');if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}}
+function step(d){const list=shown.includes(cur)?shown:vis();const k=list.indexOf(cur);open(list[(k+d+list.length)%list.length])}
+
+function fmt(){
+  const tl=Object.entries(S.text).map(([k,v])=>`    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n');
+  const ml=S.maps.map(m=>'    '+JSON.stringify(m)).join(',\n');
+  const head=['/*','  CONTENT OF KAI\'S WEBSITE  —  this is the only file you need to edit.','','  Easiest way: open the website with #edit at the end of the address,','  change texts and the order of maps on the page itself, then click "Copy content.js"','  and paste the result over this whole file on GitHub.','','  Editing by hand also works:','  - "text":  every text on the page, in English ("en") and German ("de").','             Only change the words between the quotes. Keep the quotes and commas.','  - "maps":  the map gallery. The order here is the order on the website.','             "cover": true  -> the map appears in the picture wall at the top (first 6 are shown).','             "hidden": true -> the map is not shown on the website.','             "file" must match a picture in the "maps" folder.','*/'].join('\n');
+  return `${head}\nwindow.SITE = {\n  "text": {\n${tl}\n  },\n  "links": ${JSON.stringify(S.links||{})},\n  "projectImages": ${JSON.stringify(S.projectImages||{})},\n  "maps": [\n${ml}\n  ]\n};\n`;
+}
+function out(){$('eOut').value=fmt()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}out()}
+function msg(t){$('eMsg').textContent=t}
+
+function labels(){
+  const L=S.links||(S.links={});
+  $('eLinks').innerHTML=['email','linkedin','instagram'].map(k=>`<label>${k}<input data-lk="${k}" value="${esc(L[k]||'')}"></label>`).join('');
+  $('eLabels').innerHTML=LABELS.map(k=>`<label>${k} (${lang.toUpperCase()})<input data-lb="${k}" value="${esc(T(k))}"></label>`).join('');
+}
+function setEdit(on){
+  edit=on;document.body.classList.toggle('editing',on);$('ebar').hidden=!on;
+  if(on){try{const d=localStorage.getItem(KEY);if(d){S=JSON.parse(d);msg('Loaded your saved draft.')}}catch(e){}labels()}
+  else S=JSON.parse(JSON.stringify(PUB));
+  all();
+}
+
+document.addEventListener('click',e=>{
+  const lb=e.target.closest('[data-lang]');if(lb){lang=lb.dataset.lang;try{localStorage.setItem(LKEY,lang)}catch(x){}all();if(edit)labels();return}
+  if(edit){
+    const a=e.target.closest('a');if(a&&a.closest('.ed,[data-t]'))e.preventDefault();
+    const mv=e.target.closest('[data-mv]');
+    if(mv){const i=+mv.closest('[data-e]').dataset.e,j=i+(+mv.dataset.mv);if(j>=0&&j<S.maps.length){[S.maps[i],S.maps[j]]=[S.maps[j],S.maps[i]];save();wall();grid();const el=document.querySelector(`[data-e="${j}"] [data-mv="${mv.dataset.mv}"]`);if(el)el.focus()}return}
+  }
+  const c=e.target.closest('[data-i]');if(c){open(+c.dataset.i);return}
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;chips();grid();return}
+  const g=e.target.closest('[data-go]');if(g&&!edit){filter=g.dataset.go;chips();grid();$('atlas').scrollIntoView({behavior:'smooth'})}
+});
+document.addEventListener('input',e=>{
+  if(!edit)return;const t=e.target;
+  if(t.dataset&&t.dataset.t&&t.isContentEditable){const k=t.dataset.t;S.text[k]=S.text[k]||{};S.text[k][lang]=t.textContent.trim();save();if(k==='skills')texts();return}
+  const card=t.closest&&t.closest('[data-e]');
+  if(card&&t.dataset.fld){const m=S.maps[+card.dataset.e],fl=t.dataset.fld;
+    if(fl==='cover'||fl==='hidden'){m[fl]=t.checked;if(!t.checked)delete m[fl];card.classList.toggle('off',!!m.hidden);wall();chips()}
+    else if(fl==='data')m.data=t.value;
+    else{m[lang]=m[lang]||{title:'',text:''};m[lang][fl]=t.value;if(fl==='title')wall()}
+    save();return}
+  if(t.dataset.lk){S.links[t.dataset.lk]=t.value.trim();save();texts();return}
+  if(t.dataset.lb){const k=t.dataset.lb;S.text[k]=S.text[k]||{};S.text[k][lang]=t.value;save();texts();chips();return}
+});
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('close').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('eCopy').onclick=async()=>{out();try{await navigator.clipboard.writeText($('eOut').value);msg('Copied. Now paste it over content.js on GitHub.')}catch(x){$('eOut').closest('details').open=true;$('eOut').select();msg('Copy was blocked here: the text is selected below, press Ctrl+C.')}};
+$('eDown').onclick=()=>{out();try{const b=new Blob([$('eOut').value],{type:'text/javascript'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='content.js';document.body.appendChild(a);a.click();a.remove();msg('Downloaded content.js.')}catch(x){msg('Download is blocked in this preview. Use Copy instead.')}};
+$('eReset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(x){}S=JSON.parse(JSON.stringify(PUB));labels();all();msg('Back to the published version.')};
+$('eExit').onclick=()=>{if(location.hash==='#edit')history.replaceState(null,'',location.pathname+location.search);setEdit(false)};
+window.addEventListener('hashchange',()=>{if(location.hash==='#edit'&&!edit)setEdit(true)});
+if(location.hash==='#edit')setEdit(true);else all();
+}
+</script>
+</body>
+</html>
