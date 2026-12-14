@@ -97,7 +97,7 @@ window.SITE = {
     "e2.t": {"en":"Tutor · Bauhaus Weiterbildungsakademie Weimar","de":"Tutor · Bauhaus Weiterbildungsakademie Weimar"},
     "e2.x": {"en":"Supported students and events at the Bauhaus Summer School.","de":"Betreuung von Studierenden und Veranstaltungen bei der Bauhaus Summer School."},
     "e3.d": {"en":"01/2024 – 12/2024","de":"01/2024 – 12/2024"},
-    "e3.t": {"en":"National Youth Advisor · UNICEF Myanmar","de":"Nationaler Jugendberater · UNICEF Myanmar"},
+    "e3.t": {"en":"National Youth Consultant · UNICEF Myanmar","de":"Nationaler Jugendberater · UNICEF Myanmar"},
     "e3.x": {"en":"Youth communication on climate and the environment through social media and events.","de":"Kommunikation mit Jugendlichen zu Klima- und Umweltthemen über soziale Medien und Veranstaltungen."},
     "e4.d": {"en":"02/2022 – 10/2023","de":"02/2022 – 10/2023"},
     "e4.t": {"en":"Civil Engineer · Julian Engineering Design Co. Ltd","de":"Bauingenieur · Julian Engineering Design Co. Ltd"},
