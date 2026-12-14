@@ -124,7 +124,7 @@ window.SITE = {
     "contact.h": {"en":"Let's talk","de":"Kontakt"},
     "contact.p": {"en":"Open to GIS and Civil Engineering roles in Germany, in English or German. Write to kyawzinhein.kzh24@gmail.com.","de":"Ich freue mich über Angebote in GIS und im Bauingenieurwesen in Deutschland, auf Deutsch oder Englisch. Schreiben Sie mir an kyawzinhein.kzh24@gmail.com."},
     "contact.mail": {"en":"Email","de":"E-Mail"},
-    "credits": {"en":"All maps made by Kyaw Zin Hein in QGIS. Basemaps and building footprints © OpenStreetMap contributors; data credits are listed with each map.","de":"Alle Karten erstellt von Kyaw Zin Hein in QGIS. Hintergrundkarten und Gebäudegrundrisse © OpenStreetMap-Mitwirkende; Datenquellen stehen bei jeder Karte."},
+    "credits": {"en":"All maps made by Kyaw Zin Hein in QGIS. Basemaps and building footprints © OpenStreetMap contributors; data credits are listed with each map. This website is built with the help of Claude.ai on github","de":"Alle Karten erstellt von Kyaw Zin Hein in QGIS. Hintergrundkarten und Gebäudegrundrisse © OpenStreetMap-Mitwirkende; Datenquellen stehen bei jeder Karte. Diese Website wird bei der Hilfe von Claude KI aufgebaut."},
     "d.prev": {"en":"Previous","de":"Zurück"},
     "d.next": {"en":"Next","de":"Weiter"},
     "d.close": {"en":"Close","de":"Schließen"},
