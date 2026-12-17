@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kyaw Zin Hein Maps</title>
-<meta name="claude:search" content="A personal portfolio website of a GIS and natural-hazard risk engineer, built like an atlas, in English and German. Visitors browse a filterable gallery of hazard, vulnerability and damage maps, open each map large with a note on how it was made, and read a CV timeline and contact links. The owner can switch on an edit mode to change texts and reorder maps. Also called a map portfolio or personal homepage.">
+<meta name="claude:search" content="A personal portfolio website of a GIS and natural-hazard risk engineer, built like an atlas, in English and German. Visitors move between Home, Work, Maps and CV pages from a menu, browse a filterable gallery of hazard, vulnerability and damage maps, open each map large with a note on how it was made, and read a CV timeline and contact links. The owner can switch on an edit mode to change texts and reorder maps. Also called a map portfolio or personal homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="content.js"></script>
@@ -18,7 +18,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#14202e,#e8eef6);--soft:light-dark(#4a5868,#a9b6c6);--sea:light-dark(#0d4c92,#0d3566);--land:light-dark(#efece5,#13243a);--line:light-dark(#d6dbe1,#2a3b52);--hot:light-dark(#c8401c,#ff7a50);--lnk:light-dark(#0d4c92,#8ec2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:110px}
+[data-page][hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
 a{color:inherit}
@@ -31,7 +32,7 @@ img{max-width:100%;display:block}
 <body>
 
 <style>
-.cover{background:var(--sea);color:#fff;padding-bottom:0}
+.cover{background:var(--sea);color:#fff;padding-bottom:0;padding-top:clamp(24px,4vw,56px)}
 .top{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;margin-bottom:clamp(28px,5vw,56px)}
 .top b{font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.02em}
 .top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
@@ -56,15 +57,23 @@ img{max-width:100%;display:block}
 @media(max-width:860px){.intro{grid-template-columns:1fr}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.wall .tile:nth-child(n+5){display:none}}
 </style>
-<header class="band cover" id="top">
+<style>
+.bar{position:sticky;top:0;z-index:40;background:var(--sea);color:#fff;border-bottom:1px solid rgba(255,255,255,.18)}
+.bar .in{max-width:1240px;margin:0 auto;padding:6px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.bar .brand{font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:.02em;text-decoration:none;font-weight:700;margin-right:auto}
+.bar nav{display:flex;gap:2px 16px;overflow-x:auto;scrollbar-width:none}
+.bar nav a{flex:none;text-decoration:none;font-weight:500;padding:10px 2px;border-bottom:2px solid transparent;opacity:.85}
+.bar nav a:hover{opacity:1}
+.bar nav a[aria-current=page]{opacity:1;border-bottom-color:#fff}
+@media(max-width:700px){.bar nav{order:3;width:100%;gap:2px 18px}}
+</style>
+<div class="bar" id="top"><div class="in">
+  <a class="brand" href="#home" data-t="brand">KZH · hazard maps</a>
+  <span class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="de" aria-pressed="false">DE</button></span>
+  <nav aria-label="Pages"><a href="#home" data-nav="home" data-t="nav.home">Home</a><a href="#work" data-nav="work" data-t="nav.work">Work</a><a href="#maps" data-nav="maps" data-t="nav.atlas">Maps</a><a href="#cv" data-nav="cv" data-t="nav.cv">CV</a><a href="#contact" data-t="nav.contact">Contact</a></nav>
+</div></div>
+<header class="band cover" data-page="home">
   <div class="wrap">
-    <div class="top">
-      <b data-t="brand">KZH · hazard maps</b>
-      <nav aria-label="Sections">
-        <a href="#about" data-t="nav.about">About</a><a href="#work" data-t="nav.work">Work</a><a href="#atlas" data-t="nav.atlas">Maps</a><a href="#writing" data-t="nav.writing">Writing</a><a href="#cv" data-t="nav.cv">CV</a><a href="#contact" data-t="nav.contact">Contact</a>
-        <span class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="de" aria-pressed="false">DE</button></span>
-      </nav>
-    </div>
     <div class="intro">
       <div>
         <h1 data-t="hero.name">Kyaw Zin Hein (Kai)</h1>
@@ -72,7 +81,7 @@ img{max-width:100%;display:block}
       </div>
       <div>
         <p data-t="hero.text"></p>
-        <div class="cta"><a class="btn" href="#atlas"><span data-t="hero.browse"></span> · <span data-n="all"></span></a><a class="btn ghost" data-link="linkedin" href="https://www.linkedin.com/in/kzhein/">LinkedIn</a></div>
+        <div class="cta"><a class="btn" href="#work"><span data-t="hero.work"></span></a><a class="btn ghost" href="#maps"><span data-t="hero.browse"></span> · <span data-n="all"></span></a><a class="btn ghost" data-link="linkedin" href="https://www.linkedin.com/in/kzhein/">LinkedIn</a></div>
       </div>
     </div>
     <div class="wall" id="wall"></div>
@@ -89,7 +98,7 @@ img{max-width:100%;display:block}
 .facts dd{margin:0;font-weight:600}
 @media(max-width:760px){.about{grid-template-columns:1fr}}
 </style>
-<section class="band" id="about">
+<section class="band" id="about" data-page="home">
   <div class="wrap about">
     <div>
       <h2 data-t="about.h"></h2>
@@ -108,6 +117,29 @@ img{max-width:100%;display:block}
 </section>
 
 <style>
+.hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hcard{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--bg);text-decoration:none;color:var(--ink)}
+.hcard .img{aspect-ratio:16/10;overflow:hidden;background:var(--land)}
+.hcard img{width:100%;height:100%;object-fit:cover}
+.hcard .txt{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.hcard strong{font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.1}
+.hcard span.q{color:var(--soft);font-size:15px}
+.hcard span.go{color:var(--lnk);font-weight:600;text-decoration:underline}
+.hcard:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media(max-width:760px){.hcards{grid-template-columns:1fr}.hcard{flex-direction:row}.hcard .img{width:38%;flex:none;aspect-ratio:auto}.hcard span.q{display:none}}
+</style>
+<section class="band sec" data-page="home">
+  <div class="wrap">
+    <h2 data-t="work.h" style="font-size:clamp(32px,4vw,46px);margin-bottom:16px"></h2>
+    <div class="hcards">
+      <a class="hcard" href="#work"><span class="img"><img data-pimg="p1" alt="" loading="lazy"></span><span class="txt"><strong data-t="p1.title"></strong><span class="q" data-t="p1.q"></span><span class="go" data-t="more.read"></span></span></a>
+      <a class="hcard" href="#work"><span class="img"><img data-pimg="p2" alt="" loading="lazy"></span><span class="txt"><strong data-t="p2.title"></strong><span class="q" data-t="p2.q"></span><span class="go" data-t="more.read"></span></span></a>
+      <a class="hcard" href="#work"><span class="img"><img data-pimg="p3" alt="" loading="lazy"></span><span class="txt"><strong data-t="p3.title"></strong><span class="q" data-t="p3.q"></span><span class="go" data-t="more.read"></span></span></a>
+    </div>
+  </div>
+</section>
+
+<style>
 .sec{border-top:1px solid var(--line)}
 .lead{color:var(--soft);max-width:70ch;margin:0 0 28px}
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px 40px;padding:28px 0;border-top:2px solid var(--ink)}
@@ -121,9 +153,9 @@ img{max-width:100%;display:block}
 .res{background:var(--land);padding:12px 16px}
 .res b{color:var(--hot)}
 .link{background:none;border:0;padding:8px 0;min-height:44px;font:600 16px Barlow,sans-serif;color:var(--lnk);text-decoration:underline;cursor:pointer}
-@media(max-width:760px){.proj{grid-template-columns:1fr}}
+@media(max-width:760px){.proj{grid-template-columns:1fr}.proj figure img{max-height:240px}}
 </style>
-<section class="band sec" id="work">
+<section class="band sec" id="work" data-page="work">
   <div class="wrap">
     <h2 data-t="work.h"></h2>
     <p class="lead" data-t="work.lead"></p>
@@ -176,13 +208,15 @@ img{max-width:100%;display:block}
 .card small{display:block;color:var(--soft);font-weight:500;font-size:13px}
 .card strong{display:block;font-family:"Barlow Condensed",sans-serif;font-size:20px;line-height:1.15;margin-top:2px}
 button.card:hover strong{text-decoration:underline}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card small{display:none}.card strong{font-size:16px}.card .txt{padding:8px 9px 10px}}
 </style>
-<section class="band atlas" id="atlas">
+<section class="band atlas" id="atlas" data-page="maps">
   <div class="wrap">
     <h2 data-t="atlas.h"></h2>
     <p class="lead" data-t="atlas.lead"></p>
     <div class="chips" role="group" aria-label="Filter" id="chips"></div>
     <div class="grid" id="grid"></div>
+    <div style="text-align:center;margin-top:22px"><button class="chip" id="moreBtn" hidden><span data-t="atlas.more"></span> · <span id="moreN"></span></button></div>
   </div>
 </section>
 
@@ -193,7 +227,7 @@ button.card:hover strong{text-decoration:underline}
 .pub p{margin:0;color:var(--soft)}
 @media(max-width:700px){.two{grid-template-columns:1fr}}
 </style>
-<section class="band sec" id="writing">
+<section class="band sec" id="writing" data-page="work">
   <div class="wrap">
     <h2 data-t="writing.h"></h2>
     <div class="two">
@@ -217,7 +251,7 @@ button.card:hover strong{text-decoration:underline}
 .tags li{list-style:none;border:1px solid var(--line);padding:4px 10px;border-radius:3px;font-size:15px}
 @media(max-width:760px){.cv{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
 </style>
-<section class="band sec" id="cv">
+<section class="band sec" id="cv" data-page="cv">
   <div class="wrap">
     <h2 data-t="cv.h"></h2>
     <div class="cv">
@@ -235,6 +269,14 @@ button.card:hover strong{text-decoration:underline}
           <h3 data-t="cv.edu"></h3>
           <div class="row"><time data-t="ed1.d"></time><div><b data-t="ed1.t"></b><span data-t="ed1.x"></span></div></div>
           <div class="row"><time data-t="ed2.d"></time><div><b data-t="ed2.t"></b><span data-t="ed2.x"></span></div></div>
+        </div>
+        <div class="block">
+          <h3 data-t="cv.proj"></h3>
+          <div class="row"><time data-t="pr1.d"></time><div><b data-t="pr1.t"></b><span data-t="pr1.x"></span></div></div>
+          <div class="row"><time data-t="pr2.d"></time><div><b data-t="pr2.t"></b><span data-t="pr2.x"></span></div></div>
+          <div class="row"><time data-t="pr3.d"></time><div><b data-t="pr3.t"></b><span data-t="pr3.x"></span></div></div>
+          <div class="row"><time data-t="pr4.d"></time><div><b data-t="pr4.t"></b><span data-t="pr4.x"></span></div></div>
+          <div class="row"><time data-t="pr5.d"></time><div><b data-t="pr5.t"></b><span data-t="pr5.x"></span></div></div>
         </div>
       </div>
       <div>
@@ -355,10 +397,11 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='en';
 try{lang=localStorage.getItem(LKEY)||((navigator.language||'').toLowerCase().startsWith('de')?'de':'en')}catch(e){}
-let edit=false,filter='all',shown=[],cur=0;
+let edit=false,filter='all',shown=[],cur=0,limit=12,page='home';
+const PAGES=['home','work','maps','cv'];
 const T=k=>{const v=S.text[k];return v?(v[lang]??v.en??''):''};
 const vis=()=>S.maps.map((m,i)=>i).filter(i=>edit||!S.maps[i].hidden);
-const LABELS=['brand','nav.about','nav.work','nav.atlas','nav.writing','nav.cv','nav.contact','hero.browse','p1.more','p2.more','p3.more','f.all','f.mm','f.tr','f.ar','proj.mm','proj.tr','proj.ar','contact.mail','d.prev','d.next','d.close','d.data'];
+const LABELS=['brand','nav.home','hero.work','more.read','atlas.more','nav.about','nav.work','nav.atlas','nav.writing','nav.cv','nav.contact','hero.browse','p1.more','p2.more','p3.more','f.all','f.mm','f.tr','f.ar','proj.mm','proj.tr','proj.ar','contact.mail','d.prev','d.next','d.close','d.data'];
 
 function texts(){
   document.documentElement.lang=lang;
@@ -391,9 +434,11 @@ function grid(){
   const all=vis();
   shown=edit?all:all.filter(i=>filter==='all'||S.maps[i].project===filter);
   if(!edit){
-    $('grid').innerHTML=shown.map(i=>{const m=S.maps[i],t=(m[lang]||m.en).title;return `<button class="card" data-i="${i}"><span class="img"><img src="maps/${esc(m.file)}.jpg" alt="${esc(t)}" loading="lazy"></span><span class="txt"><small>${esc(T('proj.'+m.project))}</small><strong>${esc(t)}</strong></span></button>`}).join('');
+    $('moreBtn').hidden=shown.length<=limit;$('moreN').textContent=shown.length;
+    $('grid').innerHTML=shown.slice(0,limit).map(i=>{const m=S.maps[i],t=(m[lang]||m.en).title;return `<button class="card" data-i="${i}"><span class="img"><img src="maps/${esc(m.file)}.jpg" alt="${esc(t)}" loading="lazy"></span><span class="txt"><small>${esc(T('proj.'+m.project))}</small><strong>${esc(t)}</strong></span></button>`}).join('');
     return;
   }
+  $('moreBtn').hidden=true;
   $('grid').innerHTML=shown.map((i,k)=>{const m=S.maps[i],c=m[lang]||{title:'',text:''};return `<div class="ecard${m.hidden?' off':''}" data-e="${i}">
 <div class="img"><img src="maps/${esc(m.file)}.jpg" alt="" loading="lazy"></div>
 <div class="f"><span class="pos">${k+1} / ${shown.length} · ${esc(T('proj.'+m.project))}</span>
@@ -405,6 +450,13 @@ function grid(){
 <div class="mv"><button data-mv="-1" aria-label="Move up">Up</button><button data-mv="1" aria-label="Move down">Down</button></div></div></div>`}).join('');
 }
 function all(){texts();wall();chips();grid();if(edit)out()}
+function route(){
+  const h=location.hash.slice(1);
+  if(PAGES.includes(h)&&h!==page){page=h;window.scrollTo(0,0)}
+  document.querySelectorAll('[data-page]').forEach(el=>{el.hidden=!edit&&el.dataset.page!==page});
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(h==='contact')$('contact').scrollIntoView();
+}
 
 function open(i){cur=i;const m=S.maps[i],c=m[lang]||m.en;
   $('di').src='maps/'+m.file+'.jpg';$('di').alt=c.title;
@@ -442,8 +494,8 @@ document.addEventListener('click',e=>{
     if(mv){const i=+mv.closest('[data-e]').dataset.e,j=i+(+mv.dataset.mv);if(j>=0&&j<S.maps.length){[S.maps[i],S.maps[j]]=[S.maps[j],S.maps[i]];save();wall();grid();const el=document.querySelector(`[data-e="${j}"] [data-mv="${mv.dataset.mv}"]`);if(el)el.focus()}return}
   }
   const c=e.target.closest('[data-i]');if(c){open(+c.dataset.i);return}
-  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;chips();grid();return}
-  const g=e.target.closest('[data-go]');if(g&&!edit){filter=g.dataset.go;chips();grid();$('atlas').scrollIntoView({behavior:'smooth'})}
+  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;limit=12;chips();grid();return}
+  const g=e.target.closest('[data-go]');if(g&&!edit){filter=g.dataset.go;limit=12;chips();grid();location.hash='#maps'}
 });
 document.addEventListener('input',e=>{
   if(!edit)return;const t=e.target;
@@ -457,6 +509,7 @@ document.addEventListener('input',e=>{
   if(t.dataset.lk){S.links[t.dataset.lk]=t.value.trim();save();texts();return}
   if(t.dataset.lb){const k=t.dataset.lb;S.text[k]=S.text[k]||{};S.text[k][lang]=t.value;save();texts();chips();return}
 });
+$('moreBtn').onclick=()=>{limit=Infinity;grid()};
 $('prev').onclick=()=>step(-1);
 $('next').onclick=()=>step(1);
 $('close').onclick=()=>$('dlg').close();
@@ -465,12 +518,11 @@ $('dlg').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key
 $('eCopy').onclick=async()=>{out();try{await navigator.clipboard.writeText($('eOut').value);msg('Copied. Now paste it over content.js on GitHub.')}catch(x){$('eOut').closest('details').open=true;$('eOut').select();msg('Copy was blocked here: the text is selected below, press Ctrl+C.')}};
 $('eDown').onclick=()=>{out();try{const b=new Blob([$('eOut').value],{type:'text/javascript'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='content.js';document.body.appendChild(a);a.click();a.remove();msg('Downloaded content.js.')}catch(x){msg('Download is blocked in this preview. Use Copy instead.')}};
 $('eReset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(x){}S=JSON.parse(JSON.stringify(PUB));labels();all();msg('Back to the published version.')};
-$('eExit').onclick=()=>{if(location.hash==='#edit')history.replaceState(null,'',location.pathname+location.search);setEdit(false)};
-window.addEventListener('hashchange',()=>{if(location.hash==='#edit'&&!edit)setEdit(true)});
+$('eExit').onclick=()=>{if(location.hash==='#edit')history.replaceState(null,'',location.pathname+location.search);setEdit(false);route()};
+window.addEventListener('hashchange',()=>{if(location.hash==='#edit'&&!edit)setEdit(true);route()});
 if(location.hash==='#edit')setEdit(true);else all();
+route();
 }
 </script>
 </body>
 </html>
-<script data-goatcounter="https://kzhein.goatcounter.com/count"
-   async src="//gc.zgo.at/count.js"></script>
